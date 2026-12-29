@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>키오의 영어 단어장 — 의학 영어 플래시카드</title>
+<meta name="description" content="과목별 의학 영단어를 어원까지 한 번에. 헷갈리는 것만 골라 뒤집어 외우는 손글씨 단어장.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="키오의 영어 단어장">
+<meta property="og:description" content="과목별 의학 영단어를 어원까지 한 번에. 헷갈리는 것만 골라 뒤집어 외우는 손글씨 단어장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fffdf6;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --yellow: #ffd84d;
+  --yellow-soft: #ffe680;
+  --shadow: 5px 6px 0 #111111;
+  --radius-btn: 14px 20px 16px 22px;
+  --radius-card: 18px 26px 20px 30px / 28px 18px 30px 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Gaegu', cursive;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 253, 246, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2.5px solid var(--ink);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero {
+  padding: 64px 0 44px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  padding: 4px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 3px 4px 0 var(--ink);
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 62px);
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.highlight {
+  background: linear-gradient(transparent 62%, var(--yellow-soft) 62%);
+  padding: 0 6px;
+}
+
+.hero-sub {
+  max-width: 540px;
+  margin: 0 auto 28px;
+  font-size: 23px;
+  color: var(--muted);
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 22px;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  box-shadow: 4px 5px 0 var(--ink);
+  transition: transform 0.12s ease;
+}
+
+.btn:hover { transform: translate(-1px, -1px); }
+.btn-y { background: var(--yellow); }
+
+section { padding: 44px 0; }
+
+.section-title {
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.doodle-card {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+}
+
+.group-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.group-btn.tint { background: #fff4c2; }
+.group-btn small {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 19px;
+}
+
+.pill {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 12px;
+  background: var(--bg);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.flashcard-demo {
+  text-align: center;
+  padding: 28px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.word-big { font-size: 42px; font-weight: 700; line-height: 1.15; }
+.word-mean {
+  display: inline-block;
+  margin: 8px 0 6px;
+  font-size: 34px;
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, var(--yellow-soft) 60%);
+  padding: 0 8px;
+}
+.word-etym { font-size: 21px; color: var(--muted); }
+
+.demo-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.demo-actions button {
+  flex: 1;
+  min-height: 44px;
+  font-family: 'Gaegu', cursive;
+  font-size: 21px;
+  font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.demo-actions button.y { background: var(--yellow); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.features-grid h3 { font-size: 24px; margin-bottom: 6px; }
+.features-grid p { font-size: 19px; color: var(--muted); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--yellow);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.info-box {
+  text-align: center;
+  background: #fff4c2;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 36px 24px;
+}
+
+.info-box h2 { font-size: 36px; margin-bottom: 8px; }
+.info-box p { font-size: 21px; color: var(--muted); margin-bottom: 20px; }
+
+footer {
+  border-top: 2.5px solid var(--ink);
+  padding: 28px 0 40px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.footer-links a { color: var(--ink); text-decoration: underline; }
+
+@media (max-width: 680px) {
+  .steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="8" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/>
+        <circle cx="31" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/>
+        <circle cx="27" cy="29" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/>
+        <circle cx="13" cy="29" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/>
+        <circle cx="9" cy="16" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/>
+        <circle cx="20" cy="20" r="6" fill="#ffd84d" stroke="#111" stroke-width="2.5"/>
+      </svg>
+      <span>키오의 영어 단어장</span>
+    </a>
+    <div class="nav-links">
+      <a href="#preview">미리보기</a>
+      <a href="#features">기능</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge">무료 · 구독 없음 · 내장형 단어장</div>
+    <h1>과목별 의학 영단어를<br><span class="highlight">어원까지 한 번에</span></h1>
+    <p class="hero-sub">헷갈리는 것만 골라 뒤집어 외우는 손글씨 단어장. 외웠어·헷갈려만 누르면 진도가 저장돼요.</p>
+    <div class="cta-row">
+      <a class="btn btn-y" href="#preview">카드 체험하기</a>
+      <a class="btn" href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</header>
+
+<section id="preview">
+  <div class="container">
+    <h2 class="section-title">과목별로 한눈에, 뒤집고 바로 체크</h2>
+    <div class="preview-grid">
+      <div class="doodle-card">
+        <div class="group-btn tint">
+          <span>🌼</span>
+          <div>헷갈린 단어 0개<small>복습 큐 바로 열기</small></div>
+        </div>
+        <div class="group-btn">
+          <span>🌼</span>
+          <div>호흡기<small>0 외움 / 87 남음 / 87 전체</small></div>
+        </div>
+        <div class="group-btn">
+          <span>🌼</span>
+          <div>심혈관<small>0 외움 / 96 남음 / 96 전체</small></div>
+        </div>
+      </div>
+
+      <div class="doodle-card">
+        <div class="toolbar">
+          <span class="pill">뒤로가기 · 랜덤 · 초기화</span>
+          <span id="demoCounter">1 / 3</span>
+        </div>
+        <div class="flashcard-demo" id="demoCard">
+          <div class="word-big" id="demoWord">airway</div>
+          <div class="word-mean" id="demoMean">기도</div>
+          <div class="word-etym" id="demoEtym">air + way(길)</div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" id="btnConfused">헷갈려</button>
+          <button type="button" class="y" id="btnKnown">외웠어</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <h2 class="section-title">공부 흐름만 남긴 구성</h2>
+    <div class="features-grid">
+      <div class="doodle-card">
+        <h3>과목별 묶음 학습</h3>
+        <p>호흡기, 심혈관, 혈액·면역·종양, 신경·감각, 정신건강, 소화기 묶음으로 외울 수 있어요.</p>
+      </div>
+      <div class="doodle-card">
+        <h3>발음·뜻·어원 확인</h3>
+        <p>카드를 뒤집어서 발음, 뜻, 어원을 바로 확인해요.</p>
+      </div>
+      <div class="doodle-card">
+        <h3>진도 자동 저장</h3>
+        <p>외웠어, 헷갈려를 누를 때마다 진도가 남아요.</p>
+      </div>
+      <div class="doodle-card">
+        <h3>낙서장 무드</h3>
+        <p>손글씨랑 데이지가 들어간 낙서장 느낌으로 꾸몄어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">3단계로 끝내는 복습</h2>
+    <div class="steps">
+      <div class="doodle-card">
+        <div class="step-num">1</div>
+        <h3>묶음 선택</h3>
+        <p>오늘 볼 과목이나 헷갈린 단어 묶음을 고릅니다.</p>
+      </div>
+      <div class="doodle-card">
+        <div class="step-num">2</div>
+        <h3>뒤집어 확인</h3>
+        <p>단어·발음·어원을 보고 뜻을 떠올립니다.</p>
+      </div>
+      <div class="doodle-card">
+        <div class="step-num">3</div>
+        <h3>진도 기록</h3>
+        <p>외웠어·헷갈려로 남은 개수를 갱신합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="info-box">
+      <h2>외부 SDK 없음 · 완전 무료</h2>
+      <p>구독이나 결제, 계정 없이 기기 내장 데이터만으로 가볍게 쓰는 단어장입니다.</p>
+      <a class="btn" href="privacy.html">개인정보처리방침 보기</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="mailto:naruto0414@gmail.com">문의하기</a>
+    </div>
+    <p>© 2026 PARK JUHWAN. 학습 보조용 단어장이며 의학적 판단·진단을 대체하지 않습니다.</p>
+  </div>
+</footer>
+
+<script>
+const SAMPLE = [
+  ["airway", "기도", "air + way(길)"],
+  ["tachypnea", "빈호흡", "tachy(빠른) + pnea(호흡)"],
+  ["ischemia", "허혈", "isch(막다) + emia(혈액)"]
+];
+let idx = 0;
+const elWord = document.getElementById("demoWord");
+const elMean = document.getElementById("demoMean");
+const elEtym = document.getElementById("demoEtym");
+const elCounter = document.getElementById("demoCounter");
+function renderDemo() {
+  const [w, m, e] = SAMPLE[idx];
+  elWord.textContent = w;
+  elMean.textContent = m;
+  elEtym.textContent = e;
+  elCounter.textContent = `${idx + 1} / ${SAMPLE.length}`;
+}
+document.getElementById("btnConfused").addEventListener("click", () => {
+  idx = (idx + 1) % SAMPLE.length;
+  renderDemo();
+});
+document.getElementById("btnKnown").addEventListener("click", () => {
+  idx = (idx + 1) % SAMPLE.length;
+  renderDemo();
+});
+</script>
+</body>
+</html>
